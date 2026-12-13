@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הדרך לאוגוסט">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>הדרך לאוגוסט</title>
+<meta name="x-desc" content="A personal half-year preparation tracker inspired by 1960s–80s Israeli modernist posters and pictogram systems. White cards carry a flat geometric pictogram per workstream; ticking a task floods its card with colour, so a finished week becomes a colourful poster. A stepped-band figure shows overall progress, 38 weeks fill in as a grid of colour squares, an hour-by-hour weekly calendar can be edited, ticked and sent to Google Calendar, and a case log records scores. Changes sync to a Google Sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Plan: white paper, black modular Rubik, colour earned by progress; Reisinger primaries; pictograms; circles as marks; one stepped-band image */
+:root{color-scheme:light;--bg:#fff;--ink:#121214;--sub:#64646f;--line:#e8e8ed;--tint:#f4f4f6;--grey:#dcdce2;
+--cases:#e1251b;--net:#f37021;--biz:#f4b000;--qi:#2a9a58;--ai:#1f3fa6;--story:#6b4bc0;--job:#121214;--ease:cubic-bezier(.23,1,.32,1);--r:22px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Rubik",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ai);color:#fff}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,h4{text-wrap:balance;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--grey) transparent}
+.o{color:transparent;-webkit-text-stroke:1.6px var(--ink)}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:9;padding:10px 16px;background:var(--ink);color:#fff;border-radius:12px}.skip:focus{top:12px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:18px}
+.sh h2{font:900 32px/1 "Rubik";letter-spacing:-.035em}
+.sh p{margin:0;font-size:14px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#wTitle">דלג לשבוע הנוכחי</a>
+
+<style>
+.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 32px;padding-top:34px;padding-bottom:26px}
+@media (max-width:760px){.mast{grid-template-columns:1fr}}
+.mast h1{font:900 clamp(46px,6.6vw,86px)/.88 "Rubik";letter-spacing:-.05em}
+.mast .en{display:block;font:900 clamp(17px,2.1vw,26px)/1 "Rubik";letter-spacing:-.015em;margin-top:12px;direction:ltr;text-align:right}
+.mast .when{margin:14px 0 0;font-size:16px;color:var(--sub)}
+.mast .when b{color:var(--ink);font-weight:700}
+.dots6{display:flex;gap:6px;margin-bottom:16px}
+.dots6 i{width:14px;height:14px;border-radius:50%}
+.mark{display:grid;grid-template-columns:auto minmax(0,1fr);border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;max-width:360px;background:#fff}
+.mark .k{font:900 12px/1.1 "Rubik";letter-spacing:.02em;padding:10px 12px;border-inline-end:2.5px solid var(--ink);direction:ltr;text-align:left;display:grid;align-content:center}
+.mark button{border:0;background:none;padding:9px 14px;font-size:13px;line-height:1.35;min-height:50px;display:flex;align-items:center;gap:10px;text-align:start}
+.mark button i{width:11px;height:11px;border-radius:50%;background:var(--grey);flex:none}
+.mark[data-s=ok] i{background:var(--qi)}.mark[data-s=busy] i{background:var(--biz);animation:pulse 1s ease-in-out infinite}.mark[data-s=err] i{background:var(--cases)}
+@keyframes pulse{50%{opacity:.3}}
+.mark a{grid-column:1/-1;border-top:2.5px solid var(--ink);padding:8px 12px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+@media (hover:hover){.mark a:hover,.mark button:hover{background:var(--tint)}}
+</style>
+<header class="wrap mast">
+  <div>
+    <div class="dots6" aria-hidden="true"><i style="background:var(--cases)"></i><i style="background:var(--net)"></i><i style="background:var(--biz)"></i><i style="background:var(--qi)"></i><i style="background:var(--ai)"></i><i style="background:var(--story)"></i></div>
+    <h1>הדרך לאוגוסט</h1>
+    <span class="en">ROAD TO <span class="o">AUGUST</span> 2027</span>
+    <p class="when" id="sub"></p>
+  </div>
+  <div class="mark" id="mark" data-s="idle">
+    <div class="k"><span>GOOGLE</span><span>SHEETS</span></div>
+    <button id="syncBtn" type="button"><i></i><span id="syncTxt">עדיין לא סונכרן</span></button>
+    <a id="sheetLink" href="#" target="_blank" rel="noopener">פתח את הגיליון</a>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:1000px){.main{grid-template-columns:1fr}}
+.panel{border:2.5px solid var(--ink);border-radius:var(--r);padding:26px}
+@media (max-width:600px){.panel{padding:18px}}
+.whead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px 18px;flex-wrap:wrap}
+.whead h2{font:900 clamp(48px,6vw,72px)/.85 "Rubik";letter-spacing:-.05em}
+.wmeta{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:16px;color:var(--sub)}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:500}
+.nowtag{color:var(--cases);font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.nowtag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cases)}
+.nav{display:flex;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.nb{min-width:50px;height:46px;border:0;background:#fff;display:grid;place-items:center;padding:0 16px;font-weight:700;font-size:15px}
+.nb+.nb{border-inline-start:2.5px solid var(--ink)}
+.nb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nb[disabled]{color:var(--grey);cursor:default}
+@media (hover:hover){.nb:not([disabled]):hover{background:var(--tint)}}
+.remind{margin:18px 0 0;font-size:15px;color:var(--ink);background:var(--tint);border-radius:14px;padding:11px 14px;display:flex;gap:10px;align-items:baseline}
+.remind:empty{display:none}
+.remind::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cases);flex:none;transform:translateY(-1px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;list-style:none;padding:0}
+@media (max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.cards{grid-template-columns:1fr}}
+.card{--fg:var(--ink);position:relative;isolation:isolate;overflow:hidden;border:2px solid var(--line);border-radius:18px;padding:16px 16px 14px;min-height:212px;display:flex;flex-direction:column;gap:8px;color:var(--fg);transition:color 260ms var(--ease),border-color 260ms}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);clip-path:circle(0 at var(--ox,85%) 34px);transition:clip-path 560ms var(--ease)}
+.card.done{--fg:var(--on);border-color:var(--c)}
+.card.done::before{clip-path:circle(160% at var(--ox,85%) 34px)}
+.card.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap}.card.wide .wtx{flex:1 1 260px}.card.wide .act{margin:0;gap:16px}
+.card .g{width:40px;height:40px;flex:none;display:block}
+.card .g *{fill:var(--c);transition:fill 260ms}
+.card.done .g *{fill:var(--on)}
+.card h3{font:900 21px/1.05 "Rubik";letter-spacing:-.025em;margin-top:6px}
+.card p{margin:0;font-size:14.5px;line-height:1.45;flex:1;color:var(--fg);opacity:.86}
+.card.done p{opacity:1}
+.card.none{border-style:dashed;min-height:0}
+.card.none .g *{fill:var(--grey)}
+.card.none h3,.card.none p{color:var(--sub)}
+.act{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.chk{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:0;min-height:46px;color:var(--fg);font-weight:700;font-size:14px}
+.chk svg{width:44px;height:44px;flex:none;transition:transform 160ms var(--ease)}
+.chk:active svg{transform:scale(.9)}
+.chk circle{fill:transparent;stroke:currentColor;stroke-width:2.5}
+.chk path{fill:none;stroke:var(--c);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset 320ms var(--ease) 120ms}
+.done .chk circle{fill:var(--on);stroke:var(--on)}
+.done .chk path{stroke-dashoffset:0}
+@media (hover:hover){.card:not(.done) .chk:hover circle{fill:color-mix(in srgb,var(--c) 16%,transparent);stroke:var(--c)}}
+.big{font:900 40px/.9 "Rubik";letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big small{font-size:20px;font-weight:500;opacity:.7;letter-spacing:0}
+.step{width:44px;height:44px;border-radius:50%;border:2.5px solid currentColor;background:transparent;color:var(--fg);display:grid;place-items:center;transition:transform 140ms var(--ease)}
+.step:active{transform:scale(.9)}
+.step svg{width:18px;height:18px;stroke:currentColor;stroke-width:3;stroke-linecap:round;fill:none}
+.steps{display:flex;gap:8px}
+.link{background:none;border:0;padding:0;color:var(--fg);font-weight:700;font-size:14px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;min-height:44px}
+.cele{display:none;align-items:center;gap:14px;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--ink);color:#fff}
+.cele.on{display:flex;animation:rise 460ms var(--ease) both}
+.cele b{font:900 20px/1 "Rubik"}
+.cele .d6{display:flex;gap:4px}.cele .d6 i{width:12px;height:12px;border-radius:50%}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.note{margin-top:18px;display:grid;gap:6px}
+.note label{font-size:14px;font-weight:700}
+textarea,input,select{width:100%;border-radius:12px;border:2px solid var(--line);background:#fff;padding:11px 14px;font-size:16px;transition:border-color 160ms}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:0;border-color:var(--ink)}
+.side{position:sticky;top:20px;display:grid;gap:28px}
+@media (max-width:1000px){.side{position:static}}
+.poster h2{font:900 22px/1 "Rubik";letter-spacing:-.02em;margin-bottom:4px}
+.poster .sub{font-size:13px;color:var(--sub);margin:0 0 10px}
+#runner{width:100%;height:auto;display:block;overflow:visible;direction:ltr}
+#runner text{font-family:"Rubik",sans-serif}
+.rcap{font-size:12.5px;color:var(--sub);margin:10px 0 0;display:flex;gap:14px;flex-wrap:wrap}
+.rcap span{display:inline-flex;align-items:center;gap:7px}
+.rcap i{width:18px;height:8px;display:inline-block;background:var(--ink);border-radius:1px}
+.rcap .h{background:repeating-linear-gradient(90deg,#b8b8c2 0 2px,transparent 2px 5px)}
+.rcap .t{width:3px;height:14px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:18px;border-top:2px solid var(--ink)}
+.fig{padding:14px 0 0;padding-inline-end:10px}
+.fig+.fig{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.fig .v{font:900 clamp(32px,3.4vw,44px)/.9 "Rubik";letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.fig .v small{font-size:.5em;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.fig .l{color:var(--sub);font-size:12.5px;margin-top:6px;line-height:1.35}
+</style>
+<main>
+<div class="wrap main">
+  <section class="panel" aria-labelledby="wTitle">
+    <div class="whead">
+      <div>
+        <h2 id="wTitle">שבוע</h2>
+        <div class="wmeta" id="wMeta"></div>
+      </div>
+      <div class="nav">
+        <button class="nb" id="prev" type="button" aria-label="השבוע הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="nb" id="cur" type="button">השבוע</button>
+        <button class="nb" id="next" type="button" aria-label="השבוע הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="remind" id="remind"></p>
+    <ul class="cards" id="tiles"></ul>
+    <div class="cele" id="cele" role="status"><span class="d6" aria-hidden="true"><i style="background:var(--cases)"></i><i style="background:var(--net)"></i><i style="background:var(--biz)"></i><i style="background:var(--qi)"></i><i style="background:var(--ai)"></i><i style="background:var(--story)"></i></span><div><b>השבוע הושלם</b><div>כל המשימות סומנו. כל הכבוד.</div></div></div>
+    <div class="note"><label for="wNote">הערות לשבוע הזה</label><textarea id="wNote" autocomplete="off" placeholder="מה למדת, מה נתקע, מה לזכור לשבוע הבא…"></textarea></div>
+  </section>
+  <aside class="side">
+    <section class="panel poster" aria-labelledby="rT">
+      <h2 id="rT">ההתקדמות שלי</h2>
+      <p class="sub">כל פס הוא מסגרת עבודה. העיגול מראה כמה ממנה סימנת.</p>
+      <svg id="runner" viewBox="0 0 600 365" role="img" aria-label="התקדמות בשש מסגרות העבודה"></svg>
+      <div class="rcap"><span><i></i>סומן</span><span><i class="h"></i>נשאר</span><span><i class="t"></i>היעד להיום</span></div>
+      <div class="figs" id="figs"></div>
+    </section>
+  </aside>
+</div>
+
+<style>
+.sch{padding-top:56px}
+.stools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tb{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:transform 140ms var(--ease),background 160ms}
+.tb:active{transform:scale(.97)}
+.tb.dark{background:var(--ink);color:#fff}
+.tb[disabled]{opacity:.45;cursor:default}
+@media (hover:hover){.tb:not(.dark):not([disabled]):hover{background:var(--tint)}}
+.tb svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+.gstat{font-size:13.5px;color:var(--sub);margin:10px 0 0;min-height:20px}
+.gstat.err{color:var(--cases);font-weight:700}
+#calbox{max-height:min(680px,78vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--grey) transparent;border-radius:12px}
+.wcal{display:grid;grid-template-columns:56px repeat(7,minmax(112px,1fr));min-width:860px;position:relative}
+.wcal .dh{position:sticky;top:0;z-index:4;background:#fff;padding:2px 6px 10px;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:52px}
+.wcal .dh div{display:flex;align-items:baseline;gap:6px}
+.wcal .dh b{font:900 17px/1 "Rubik";letter-spacing:-.02em}
+.wcal .dh span{font-size:12.5px;color:var(--sub)}
+.wcal .dh.today b{color:var(--cases)}
+.wcal .dh.off b{color:var(--sub)}
+.wcal .corner{position:sticky;inset-inline-start:0;z-index:5}
+.push{border:0;background:var(--tint);border-radius:999px;font-size:11.5px;font-weight:700;padding:0 9px;min-height:28px;white-space:nowrap}
+@media (hover:hover){.push:hover{background:var(--ink);color:#fff}}
+.tcol{position:sticky;inset-inline-start:0;z-index:3;background:#fff}
+.tcol span{position:absolute;inset-inline:0;font-size:11.5px;color:var(--sub);text-align:center;transform:translateY(-7px);font-variant-numeric:tabular-nums}
+.tcol span:first-child{transform:none}
+.dcol{position:relative;border-inline-start:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% var(--hp);cursor:copy}
+.dcol.off{background-color:#fafafb}
+.dcol.today{background-color:color-mix(in srgb,var(--cases) 3%,#fff)}
+.blk{-webkit-touch-callout:none;--fg:var(--ink);position:absolute;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,#fff);border:0;border-inline-start:4px solid var(--c);padding:5px 7px 4px;overflow:hidden;cursor:grab;display:flex;gap:6px;align-items:flex-start;text-align:start;color:var(--fg);font:inherit;transition:background 220ms var(--ease),opacity 160ms;box-shadow:0 0 0 1px #fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.blk.n{--c:#a9a9b4}
+.blk.ev{background:#fff;border:2px solid var(--cases);border-inline-start-width:4px}
+.blk.done{background:var(--c);--fg:var(--on)}
+.blk.lift{opacity:.3}
+.blk.ghost{z-index:6;opacity:.95;box-shadow:0 10px 28px rgba(18,18,20,.22);cursor:grabbing;pointer-events:none;transform:scale(1.02)}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.blk .bt{font-size:12.5px;line-height:1.25;font-weight:500;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines,2);overflow:hidden}
+.blk .tm{display:block;font-size:11px;opacity:.75;font-variant-numeric:tabular-nums;margin-bottom:1px;direction:ltr;text-align:right}
+.blk.sm{padding-block:3px;align-items:center}.blk.sm .tm{display:none}
+.blk .tk{position:relative;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--fg);background:transparent;padding:0;display:grid;place-items:center;margin-top:1px;cursor:pointer}
+.blk .tk::after{content:"";position:absolute;inset:-9px}
+.blk .tk svg{width:12px;height:12px;stroke:var(--c);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.blk.done .tk{background:var(--on);border-color:var(--on)}
+.blk.done .tk svg{opacity:1}
+.blk.done .bt{text-decoration:line-through;text-decoration-thickness:1.5px}
+@media (hover:hover){.blk:hover{background:color-mix(in srgb,var(--c) 24%,#fff)}.blk.done:hover{background:var(--c)}.blk.ev:hover{background:#fff}}
+.ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(18,18,20,.42);padding:16px}
+.ov.on{display:grid}
+.vcard{width:min(500px,100%);background:#fff;border-radius:22px;overflow:hidden;border:2.5px solid var(--ink);animation:pop2 220ms var(--ease) both;max-height:calc(100vh - 32px);display:flex;flex-direction:column}
+@keyframes pop2{from{opacity:0;transform:scale(.97) translateY(6px)}}
+.vtop{background:var(--c);color:var(--on);padding:20px 22px 18px;position:relative}
+.vtop .k{font-size:13px;font-weight:700;opacity:.9}
+.vtop h3{font:900 clamp(22px,4vw,28px)/1.15 "Rubik";letter-spacing:-.025em;margin:6px 0 8px;padding-inline-end:36px}
+.vtop .w{font-size:14px;opacity:.9}
+.vx{position:absolute;inset-inline-end:12px;top:12px;width:40px;height:40px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center}
+.vx svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.vbody{padding:18px 22px 6px;overflow:auto}
+.vbody h4{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 4px}
+.vbody p{margin:0 0 14px;font-size:16px;line-height:1.6;white-space:pre-line}
+.vact{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px 20px}
+.vcard.done .vtop h3{text-decoration:line-through;text-decoration-thickness:2px}
+.ed form{width:min(480px,100%);background:#fff;border-radius:22px;border:2.5px solid var(--ink);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;animation:pop2 220ms var(--ease) both;max-height:calc(100vh - 32px);overflow:auto}
+.ed h3{grid-column:1/-1;font:900 24px/1 "Rubik";letter-spacing:-.03em}
+.ed label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.ed .w{grid-column:1/-1}
+.ed textarea{min-height:96px}
+.ed .row2{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:6px}
+.ed .row2 div{display:flex;gap:8px;flex-wrap:wrap}
+.ed .msg{grid-column:1/-1;margin:0;color:var(--cases);font-size:13px;font-weight:700}
+.ed .msg:empty{display:none}
+</style>
+<section class="wrap sch" aria-labelledby="schT">
+  <div class="sh"><h2 id="schT">השבוע לפי שעות</h2>
+    <div class="stools">
+      <button class="tb" type="button" id="addB"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>הוסף בלוק</button>
+      <button class="tb" type="button" id="resetB">החזר לתבנית</button>
+      <button class="tb dark" type="button" id="gcalB">שלח ל-Google Calendar</button>
+    </div>
+  </div>
+  <div class="panel" style="padding:14px 14px 10px">
+    <div class="dtabs" id="dtabs" role="group" aria-label="בחירת יום"></div>
+    <div id="calbox"><div class="wcal" id="wcal"></div></div>
+  </div>
+  <p class="gstat" id="gstat" aria-live="polite">לחיצה על בלוק פותחת אותו לקריאה. גרירה מזיזה אותו ליום או לשעה אחרים (בטלפון: לחיצה ארוכה ואז גרירה, גם אל אחד הימים בשורה העליונה). "דחה למחר" מעביר את כל מה שלא בוצע ביום ליום הבא.</p>
+</section>
+<div class="ov" id="vw" role="dialog" aria-modal="true" aria-labelledby="vwT">
+  <div class="vcard" id="vwCard">
+    <div class="vtop"><div class="k" id="vwK"></div><h3 id="vwT"></h3><div class="w" id="vwW"></div>
+      <button class="vx" id="vwX" type="button" aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="vbody"><h4>מה עושים</h4><p id="vwN"></p><div id="vwWk"><h4>המשימה של השבוע</h4><p id="vwWkT"></p></div></div>
+    <div class="vact"><button class="tb dark" id="vwDone" type="button">סמן כבוצע</button><button class="tb" id="vwPush" type="button">דחה למחר</button><button class="tb" id="vwEdit" type="button">ערוך</button></div>
+  </div>
+</div>
+<div class="ov ed" id="ed" role="dialog" aria-modal="true" aria-labelledby="edT">
+  <form id="edF" novalidate>
+    <h3 id="edT">בלוק</h3>
+    <label class="w">כותרת<input id="eTitle" autocomplete="off"></label>
+    <label>סוג<select id="eKind"></select></label>
+    <label>יום<select id="eDay"></select></label>
+    <label>התחלה<input type="time" id="eS" step="900"></label>
+    <label>סיום<input type="time" id="eE" step="900"></label>
+    <label class="w">מה עושים בבלוק<textarea id="eNote" autocomplete="off" placeholder="צעדים, משאבים, קישורים…"></textarea></label>
+    <p class="msg" id="eMsg" role="alert"></p>
+    <div class="row2">
+      <div><button class="tb dark" type="submit">שמור</button><button class="tb" type="button" id="eCancel">ביטול</button></div>
+      <div><button class="tb" type="button" id="eDel">מחק</button></div>
+    </div>
+  </form>
+</div>
+
+<style>
+.wk{padding-top:56px}
+.field{display:grid;grid-template-columns:repeat(38,minmax(22px,1fr));gap:4px;min-width:900px;padding:18px 2px 4px}
+.wb{position:relative;border:0;background:none;padding:0;display:grid;grid-template-rows:repeat(7,12px) 22px;gap:3px;cursor:pointer;border-radius:6px}
+.wb s{display:block;text-decoration:none;border-radius:3px;background:var(--line);transition:background 300ms var(--ease)}
+.wb s.d{background:var(--c)}
+.wb s.x{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.wb .n{font:500 11px/22px "Rubik";color:var(--sub);text-align:center}
+.wb[aria-current=true] .n{color:#fff;background:var(--ink);border-radius:6px;font-weight:700}
+.wb.now::before{content:"";position:absolute;top:-14px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--cases)}
+@media (hover:hover){.wb:hover s:not(.d):not(.x){background:var(--grey)}}
+.wb s.pop{animation:pop 480ms var(--ease) both}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}}
+.rule{display:grid;grid-template-columns:repeat(38,minmax(22px,1fr));gap:4px;min-width:900px;padding:0 2px;margin-top:8px}
+.rule span{font-size:12px;color:var(--sub);padding:7px 2px 0;border-top:2px solid var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rule span.b{border-top-color:var(--grey)}
+</style>
+<section class="wrap wk" aria-labelledby="calT">
+  <div class="sh"><h2 id="calT">38 שבועות</h2><p>כל משבצת מתמלאת בצבע כשמסמנים משימה. לחיצה על שבוע פותחת אותו.</p></div>
+  <div class="panel" style="padding-block:20px 16px"><div class="scroll" id="calScroll"><div class="field" id="field"></div><div class="rule" id="rule"></div></div></div>
+</section>
+
+<style>
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;padding-top:56px;align-items:start}
+@media (max-width:1000px){.lower{grid-template-columns:1fr}}
+.chart{position:relative}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:4px;border-radius:2px;background:var(--cases)}
+.legend i.p{background:none;border-top:2px dashed var(--ink);height:0;border-radius:0}
+#cv{width:100%;height:230px;display:block;touch-action:pan-y}
+#cv text{font:12px "Rubik",sans-serif;fill:var(--sub)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;opacity:0;transition:opacity 120ms;white-space:nowrap;z-index:3}
+.tip.on{opacity:1}
+details summary{cursor:pointer;color:var(--sub);font-size:13px;min-height:36px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}
+td{font-variant-numeric:tabular-nums}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px 14px;margin:0 0 20px}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.form .wide{grid-column:1/-1}
+.scores{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px 14px}
+.scores .lb{font-size:13px;font-weight:700;margin-bottom:4px}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;height:42px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:700;transition:background 160ms,border-color 160ms,transform 140ms var(--ease)}
+.seg button:active{transform:scale(.94)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (hover:hover){.seg button:hover{border-color:var(--ink)}}
+.save{grid-column:1/-1;justify-self:start;min-height:50px;padding:0 28px;border:0;border-radius:999px;background:var(--cases);color:#fff;font-weight:700;font-size:16px;transition:transform 160ms var(--ease),background 160ms}
+.save:active{transform:scale(.97)}
+@media (hover:hover){.save:hover{background:#c41f16}}
+.err{grid-column:1/-1;color:var(--cases);font-size:14px;font-weight:700;margin:0}
+.err:empty{display:none}
+.cases{display:grid}
+.case{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.case .sc{font:900 17px/1 "Rubik";width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2.5px solid var(--ink);font-variant-numeric:tabular-nums}
+.case .sc.lo{background:var(--cases);border-color:var(--cases);color:#fff}.case .sc.hi{background:var(--qi);border-color:var(--qi);color:#fff}
+.case h4{font-size:16px;font-weight:700}
+.case p{margin:0;font-size:13.5px;color:var(--sub)}
+.del{border:0;background:none;color:var(--sub);min-height:44px;min-width:44px;font-weight:700;border-radius:10px}
+@media (hover:hover){.del:hover{color:var(--cases)}}
+.empty{padding:18px 0 4px;color:var(--sub);font-size:15px;border-top:1px solid var(--line)}
+.foot{color:var(--sub);font-size:13px;margin-top:14px}
+.undo{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:14px;padding:8px;padding-inline-start:18px;border-radius:999px;background:var(--ink);color:#fff;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 200ms var(--ease),transform 200ms var(--ease);z-index:8}
+.undo.on{opacity:1;transform:none;pointer-events:auto}
+.undo button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:700}
+.sig{display:flex;align-items:center;gap:12px;padding:44px 0 48px;font-size:13px;color:var(--sub)}
+.sig .d6{display:flex;gap:4px}.sig .d6 i{width:10px;height:10px;border-radius:50%}
+</style>
+<div class="wrap lower">
+  <section class="panel" aria-labelledby="pTitle">
+    <div class="sh"><h2 id="pTitle">קייסים לאורך הזמן</h2><p id="pLead">מצטבר, מתוכנן מול בוצע</p></div>
+    <div class="chart">
+      <div class="legend"><span><i></i>בוצע</span><span><i class="p"></i>מתוכנן</span></div>
+      <svg id="cv" role="img" aria-label="גרף קייסים מצטברים, מתוכנן מול בוצע"></svg>
+      <div class="tip" id="tip"></div>
+      <details><summary>הצג כטבלה</summary><div class="scroll"><table id="ctbl"></table></div></details>
+    </div>
+  </section>
+  <section class="panel" id="log" aria-labelledby="lTitle">
+    <div class="sh"><h2 id="lTitle">יומן קייסים</h2><p>ציון 1 עד 5 לכל מיומנות</p></div>
+    <form class="form" id="cform" novalidate>
+      <label>תאריך<input type="date" id="fDate" required></label>
+      <label>פלטפורמה<select id="fPlat"><option>PrepLounge</option><option>Case Coach</option><option>חבר/ה</option><option>אחר</option></select></label>
+      <label>התפקיד שלי<select id="fRole"><option>מרואיין</option><option>מראיין</option></select></label>
+      <label>סוג קייס<select id="fType"><option>רווחיות</option><option>כניסה לשוק</option><option>הערכת גודל שוק</option><option>M&amp;A</option><option>תמחור</option><option>השקת מוצר</option><option>תפעול</option><option>השקעה</option><option>אחר</option></select></label>
+      <label>שותף<input id="fPartner" name="partner" autocomplete="off" placeholder="שם, לא חובה…"></label>
+      <label>תעשייה<input id="fInd" name="industry" autocomplete="off" placeholder="למשל תעופה…"></label>
+      <div class="scores" id="scores"></div>
+      <label class="wide">מה עבד<input id="fGood" name="good" autocomplete="off"></label>
+      <label class="wide">מה לשפר<input id="fBad" name="improve" autocomplete="off"></label>
+      <label class="wide">פעולה לקייס הבא<input id="fNext" name="next" autocomplete="off"></label>
+      <p class="err" id="ferr" role="alert"></p>
+      <button class="save" type="submit">שמור קייס</button>
+    </form>
+    <div class="cases" id="cases"></div>
+    <p class="foot" id="foot" aria-live="polite"></p>
+  </section>
+</div>
+<div class="undo" id="undo" role="status" aria-live="polite"><span id="undoTxt"></span><button type="button" id="undoBtn">בטל מחיקה</button></div>
+<nav class="tabbar" aria-label="ניווט מהיר">
+  <a href="#wTitle"><svg viewBox="0 0 24 24" fill="var(--cases)"><circle cx="12" cy="12" r="9"/></svg>השבוע</a>
+  <a href="#schT"><svg viewBox="0 0 24 24" fill="var(--ai)"><path d="M3 6h13l-4 4H3zM6 12h13l-4 4H6zM9 18h12l-3 3H9z"/></svg>שעות</a>
+  <a href="#rT"><svg viewBox="0 0 24 24" fill="var(--biz)"><path d="M2 19a10 10 0 0 1 20 0z"/></svg>התקדמות</a>
+  <a href="#lTitle"><svg viewBox="0 0 24 24" fill="var(--qi)"><path d="M12 3l10 18H2z"/></svg>יומן</a>
+</nav>
+<footer class="wrap sig"><span class="d6" aria-hidden="true"><i style="background:var(--cases)"></i><i style="background:var(--net)"></i><i style="background:var(--biz)"></i><i style="background:var(--qi)"></i><i style="background:var(--ai)"></i><i style="background:var(--story)"></i></span>בהשראת הפוסטרים ומערכות הפיקטוגרמות של דן ריזינגר.</footer>
+</main>
+
+<style>
+/* phone layout: only under 640px, desktop untouched */
+.dtabs,.tabbar{display:none}
+@media (max-width:640px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mast{padding-top:20px;padding-bottom:18px;gap:14px}
+  .mark{max-width:none;width:100%}
+  .whead{flex-direction:column;align-items:stretch}
+  .whead h2{font-size:52px}
+  .nav{width:100%}.nav .nb{flex:1}
+  .panel{border-radius:18px}
+  .card{min-height:0}
+  .card.wide{flex-direction:column;align-items:stretch}
+  .card.wide .wtx{flex:none}.card.wide p{flex:none}
+  .card.wide .act{justify-content:space-between}
+  .sh{flex-direction:column;align-items:stretch}
+  .stools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stools .dark{grid-column:1/-1}
+  .tb{justify-content:center}
+  .dtabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 10px;position:sticky;top:0;z-index:6;background:#fff;padding:6px 0}
+  .dtab{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 0 5px;display:grid;justify-items:center;gap:1px;min-height:54px;transition:background 160ms,border-color 160ms,transform 120ms var(--ease)}
+  .dtab:active{transform:scale(.95)}
+  .dtab b{font:900 14px/1 "Rubik"}
+  .dtab span{font-size:11px;color:var(--sub)}
+  .dtab i{width:6px;height:6px;border-radius:50%;background:var(--cases);opacity:0}
+  .dtab.has i{opacity:1}
+  .dtab.today b{color:var(--cases)}
+  .dtab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .dtab[aria-pressed=true] span{color:#d5d5dc}.dtab[aria-pressed=true].today b{color:#fff}
+  .dtab.drop{border-color:var(--ink);background:var(--tint);transform:scale(1.06)}
+  #calbox{max-height:68vh}
+  .wcal{grid-template-columns:46px minmax(0,1fr);min-width:0}
+  .wcal .dh:not(.on):not(.corner),.wcal .dcol:not(.on){display:none}
+  .wcal .dh{min-height:46px}
+  .blk .bt{font-size:14px}
+  .blk .tm{font-size:12px}
+  .blk .tk{width:26px;height:26px}
+  .ov{align-items:end;padding:0}
+  .vcard,.ed form{width:100%;border-radius:22px 22px 0 0;border-bottom:0;max-height:88vh;padding-bottom:env(safe-area-inset-bottom)}
+  .ed form{grid-template-columns:1fr 1fr}
+  .lower{padding-top:40px}
+  .sig{padding-bottom:20px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset-inline:0;bottom:0;z-index:15;background:#fff;border-top:2px solid var(--ink);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:grid;justify-items:center;gap:3px;padding:6px 0;border-radius:12px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;min-height:52px}
+  .tabbar a:active{background:var(--tint)}
+  .tabbar svg{width:24px;height:24px}
+  html{scroll-padding-top:12px}
+}
+</style>
+<script>
+async function main(PLAN,STATE,SHEETURL){
+
+const TR=[
+ {k:"cases",n:"קייסים"},{k:"biz",n:"הבנה עסקית"},{k:"ai",n:"AI והטמעה"},
+ {k:"qi",n:"Quant Insight"},{k:"story",n:"סיפורים"},{k:"net",n:"נטוורקינג"},{k:"job",n:"חיפוש עבודה"}];
+const JOBT=ph=>ph===5?0:ph===0?5:ph===4?2:3;
+const PH=["שלב 0: הכנה","שלב 1: יסודות","שלב 2: בנייה","שלב 3: העמקה","שלב 4: ספרינט MBB","הפסקה: אתונה"];
+const MAINT="תחזוקה מינימלית",RS="סיפור אחד בכל קייס",WK="חיזוק נקודות חלשות לפי יומן הקייסים",AIH="שעה בשבוע: עדכוני AI";
+// [phase, casesTarget, biz, ai, qi, story, netTarget, reminder]
+const W=PLAN.W;
+const START=new Date(2026,11,13);
+const day=86400000;
+const wd=i=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+i*7);
+const fmt=d=>d.getDate()+"/"+(d.getMonth()+1);
+const pad=n=>String(n).padStart(2,"0");
+const wid=i=>"w"+pad(i+1);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const rawNow=Math.floor((today-START)/day/7);
+const NOW=Math.max(0,Math.min(W.length-1,rawNow));
+const tasks=i=>{const w=W[i],t={};if(w[1]>0)t.cases=w[1];if(w[2])t.biz=w[2];if(w[3])t.ai=w[3];if(w[4])t.qi=w[4];if(w[5])t.story=w[5];if(w[6]>0)t.net=w[6];const jt=JOBT(w[0]);if(jt)t.job=jt;return t};
+
+let S=STATE.S||{},C=STATE.C||{},db=null,mcp=null,sel=NOW;
+if(SHEETURL)document.getElementById("sheetLink").href=SHEETURL;
+const st=i=>S[wid(i)]||{};
+const isDone=(i,k)=>{const s=st(i),t=tasks(i);if(!(k in t))return null;if(k==="cases"){return casesIn(i)>=t.cases}if(k==="net")return (s.net||0)>=t.net;if(k==="job")return (s.job||0)>=t.job;return !!s[k]};
+const casesIn=i=>{const a=wd(i),b=wd(i+1);let n=0;for(const c of Object.values(C)){const d=pd(c.date);if(d>=a&&d<b)n++}return n};
+const pd=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const weekDone=i=>{const t=tasks(i);const ks=Object.keys(t);return ks.length>0&&ks.every(k=>isDone(i,k))};
+
+/* ---------- hero runner + week field ---------- */
+const HERO=["job","cases","net","biz","qi","ai","story"].map(k=>TR.find(t=>t.k===k));
+const ON={job:"#fff",cases:"#fff",net:"#121214",biz:"#121214",qi:"#fff",ai:"#fff",story:"#fff"};
+function trackStats(k){const upto=rawNow<0?-1:NOW;let done=0,due=0,all=0;
+  for(let i=0;i<W.length;i++){const d=isDone(i,k);if(d===null)continue;all++;if(i<=upto)due++;if(d)done++}return{done,due,all}}
+const runner=document.getElementById("runner");
+function drawHero(){
+  const L=280,H=40,G=10,S=26;
+  let g='<defs><pattern id="hg" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="2.4" height="6" fill="#b8b8c2"/></pattern></defs>';
+  const poly=(a,b,y)=>`${a-S},${y} ${b-S},${y} ${b},${y+H} ${a},${y+H}`;
+  HERO.forEach((t,j)=>{
+    const{done,due,all}=trackStats(t.k);const p=all?done/all:0,q=all?due/all:0;
+    const a=470-j*20,y=10+j*(H+G),e=a-L*p,z=a-L;
+    g+=`<g><title>${t.n}: ${done} מתוך ${all} שבועות</title>`;
+    g+=`<polygon points="${poly(e,z,y)}" fill="url(#hg)"/>`;
+    if(p>0)g+=`<polygon points="${poly(a,e,y)}" fill="var(--${t.k})"/>`;
+    if(q>0)g+=`<line x1="${a-L*q-S/2}" x2="${a-L*q-S/2}" y1="${y-5}" y2="${y+H+5}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
+    const cx=Math.max(z-S,e-S/2-28),cy=y+H/2;
+    g+=`<circle cx="${cx}" cy="${cy}" r="26" fill="var(--${t.k})" stroke="#fff" stroke-width="4"/>`;
+    g+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="15" font-weight="900" fill="${ON[t.k]}">${Math.round(p*100)}%</text>`;
+    g+=`<text x="${a+12}" y="${cy+5.5}" direction="rtl" text-anchor="end" font-size="19" font-weight="700" fill="var(--ink)">${t.n}</text></g>`;
+  });
+  runner.innerHTML=g;
+}
+const field=document.getElementById("field");
+function drawCal(pop){
+  let h="";
+  for(let i=0;i<W.length;i++){
+    const now=i===NOW&&rawNow>=0,done=weekDone(i);
+    h+=`<button class="wb${now?" now":""}" type="button" data-w="${i}" aria-current="${i===sel}" aria-label="שבוע ${i+1}, ${fmt(wd(i))}${done?", הושלם":""}">`;
+    for(const t of HERO){const d=isDone(i,t.k);const p=pop&&pop.has(i+t.k)?" pop":"";h+=`<s class="${d===null?"x":d?"d":""}${p}" style="--c:var(--${t.k})"></s>`}
+    h+=`<span class="n">${i+1}</span></button>`;
+  }
+  field.innerHTML=h;
+}
+function drawRule(){let h="",s=0;const n=W.length;
+  for(let i=1;i<=n;i++)if(i===n||W[i][0]!==W[s][0]){h+=`<span class="${W[s][0]===5?"b":""}" style="grid-column:span ${i-s}" title="${PH[W[s][0]]}">${PH[W[s][0]]}</span>`;s=i}
+  document.getElementById("rule").innerHTML=h;
+}
+function drawMap(pop){drawCal(pop);drawHero()}
+function placeSel(){for(const b of field.children)b.setAttribute("aria-current",+b.dataset.w===sel)}
+function scrollToSel(smooth){const sc=document.getElementById("calScroll");const b=field.children[sel];if(!b)return;
+  const r=b.getBoundingClientRect(),R=sc.getBoundingClientRect();
+  sc.scrollBy({left:(r.left+r.width/2)-(R.left+R.width/2),behavior:smooth&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"auto"})}
+field.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b)go(+b.dataset.w,true)});
+drawRule();
+
+/* ---------- week ---------- */
+const GL={
+ job:'<rect x="4" y="12" width="32" height="22" rx="3"/><path d="M14 12V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4h-3V9h-6v3z"/>',
+ cases:'<circle cx="20" cy="20" r="17"/>',
+ net:'<circle cx="13" cy="20" r="11"/><circle cx="27" cy="20" r="11" opacity=".75"/>',
+ biz:'<path d="M3 30a17 17 0 0 1 34 0z"/><rect x="3" y="33" width="34" height="4" rx="1"/>',
+ qi:'<path d="M20 3l17 30H3z"/>',
+ ai:'<path d="M3 12h22l-6 6H3zM9 20h22l-6 6H9zM15 28h22l-6 6H15z"/>',
+ story:'<path d="M5 35V5a30 30 0 0 1 30 30z"/>'};
+const glyph=k=>`<svg class="g" viewBox="0 0 40 40" aria-hidden="true">${GL[k]}</svg>`;
+const ico={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',minus:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',chk:'<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5"/><path d="M13.5 22.5l6 6 11-12"/></svg>'};
+const ORDER=["job","ai","biz","qi","story","cases","net"].map(k=>TR.find(t=>t.k===k));
+function drawWeek(){
+  const i=sel,w=W[i],t=tasks(i),s=st(i),a=wd(i),b=new Date(wd(i+1)-day);
+  document.getElementById("wTitle").textContent="שבוע "+(i+1);
+  document.getElementById("wMeta").innerHTML=`<span dir="ltr">${fmt(a)}–${fmt(b)}</span><span class="chip">${PH[w[0]]}</span>${i===NOW&&rawNow>=0?'<span class="nowtag">השבוע הנוכחי</span>':rawNow<0&&i===0?'<span class="nowtag">מתחיל ביום ראשון</span>':""}`;
+  document.getElementById("remind").textContent=w[7]||"";
+  document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===W.length-1;
+  let h="",hn="";
+  for(const tr of ORDER){
+    const k=tr.k,sty=`--c:var(--${k});--on:${ON[k]}`;
+    if(!(k in t)){hn+=`<li class="card none" style="${sty}">${glyph(k)}<h3>${tr.n}</h3><p>אין משימה השבוע</p></li>`;continue}
+    const d=isDone(i,k);
+    if(k==="cases"){const n=casesIn(i),T=t.cases;
+      h+=`<li class="card${d?" done":""}" style="${sty}">${glyph(k)}<h3>${tr.n}</h3><p>${n>=T?"היעד של השבוע הושג":(T===1?"קייס אחד עם שותף השבוע":T+" קייסים עם שותף השבוע")}</p><div class="act"><span class="big">${n}<small>/${T}</small></span><button class="link" type="button" data-act="logcase">תעד קייס</button></div></li>`;continue}
+    if(k==="job"){const n=s.job||0,T=t.job;
+      h+=`<li class="card wide${d?" done":""}" style="${sty}">${glyph(k)}<div class="wtx"><h3>${tr.n}</h3><p>${T} הגשות או פניות מותאמות השבוע: משרות AI, Deployment וייעוץ. כל הגשה עם קורות חיים מותאמים.</p></div><div class="act"><span class="big" aria-live="polite">${n}<small>/${T}</small></span><span class="steps"><button class="step" type="button" data-act="job-" aria-label="הפחת הגשה">${ico.minus}</button><button class="step" type="button" data-act="job+" aria-label="הוסף הגשה">${ico.plus}</button></span></div></li>`;continue}
+    if(k==="net"){const n=s.net||0,T=t.net;
+      h+=`<li class="card${d?" done":""}" style="${sty}">${glyph(k)}<h3>${tr.n}</h3><p>פניות או שיחות עם אנשים בתחום</p><div class="act"><span class="big" aria-live="polite">${n}<small>/${T}</small></span><span class="steps"><button class="step" type="button" data-act="net-" aria-label="הפחת שיחה">${ico.minus}</button><button class="step" type="button" data-act="net+" aria-label="הוסף שיחה">${ico.plus}</button></span></div></li>`;continue}
+    h+=`<li class="card${d?" done":""}" style="${sty}">${glyph(k)}<h3>${tr.n}</h3><p>${esc(t[k])}</p><div class="act"><button class="chk" type="button" data-act="tog" data-k="${k}" aria-pressed="${d}">${ico.chk}<span>${d?"בוצע":"סמן כבוצע"}</span></button></div></li>`;
+  }
+  document.getElementById("tiles").innerHTML=h+hn;
+  const ta=document.getElementById("wNote");if(document.activeElement!==ta)ta.value=s.note||"";
+  document.getElementById("cele").classList.toggle("on",weekDone(i));
+}
+function go(i,fromMap){sel=Math.max(0,Math.min(W.length-1,i));placeSel();drawWeek();drawSchedScroll();if(!fromMap)scrollToSel(true)}
+document.getElementById("prev").onclick=()=>go(sel-1);
+document.getElementById("next").onclick=()=>go(sel+1);
+document.getElementById("cur").onclick=()=>go(NOW);
+document.getElementById("tiles").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=wid(sel),s={...st(sel)},before=weekDone(sel);
+  if(a==="tog"){const k=b.dataset.k;s[k]=!s[k];const card=b.closest(".card");card.classList.toggle("done",s[k]);b.setAttribute("aria-pressed",s[k]);b.querySelector("span").textContent=s[k]?"בוצע":"סמן כבוצע";
+    S[id]=s;save(id);after(before,new Set(s[k]?[sel+k]:[]));return}
+  if(a==="job+"||a==="job-"){s.job=Math.max(0,(s.job||0)+(a==="job+"?1:-1));S[id]=s;save(id);drawWeek();after(before,new Set(s.job===tasks(sel).job?[sel+"job"]:[]));return}
+  if(a==="net+"||a==="net-"){s.net=Math.max(0,(s.net||0)+(a==="net+"?1:-1));S[id]=s;save(id);const was=isDone(sel,"net");drawWeek();after(before,new Set(s.net===tasks(sel).net?[sel+"net"]:[]));return}
+  if(a==="logcase"){document.getElementById("log").scrollIntoView({behavior:"smooth"});setTimeout(()=>document.getElementById("fPlat").focus({preventScroll:true}),450)}
+});
+function after(before,pop){drawMap(pop);document.getElementById("cele").classList.toggle("on",weekDone(sel));drawProg();queueSync()}
+let nt;document.getElementById("wNote").addEventListener("input",e=>{const id=wid(sel);S[id]={...st(sel),note:e.target.value};clearTimeout(nt);nt=setTimeout(()=>{save(id);queueSync()},700)});
+
+/* ---------- hour-by-hour week ---------- */
+const DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const NK={news:"חדשות וחשבון",flex:"גמיש",review:"סיכום שבועי",rest:"מנוחה",event:"אירוע",other:"אחר"};
+const KN=k=>(TR.find(t=>t.k===k)||{}).n||NK[k]||"אחר";
+const LO=8*60,HI=24*60,HP=52,PPM=HP/60;
+let SCH=STATE.SCH||{};
+const tmin=s=>{const[h,m]=String(s).split(":").map(Number);return h*60+(m||0)};
+const hhmm=m=>pad(Math.floor(m/60))+":"+pad(m%60);
+const AIP=["תרגול: Python ו-pandas ב-Google Colab. לטעון טבלה, לנקות אותה ולסכם אותה","תרגול: Kaggle Learn, Intro to Machine Learning. לבנות עץ החלטה ראשון","תרגול: מסווג קטן עם scikit-learn, ולמדוד precision ו-recall","מיני פרויקט: אייג'נט קטן עם כלי אחד, ו-eval של 10 דוגמאות"];
+const AIN=["משאב מומלץ: Google Machine Learning Crash Course, היחידות הראשונות. לכתוב במילון המונחים כל מושג חדש במשפט אחד שלך.","משאב מומלץ: Google ML Crash Course, רגרסיה לינארית ולוגיסטית וסיווג. לנסות להסביר בקול למה precision ו-recall מודדים דברים שונים.","משאב מומלץ: 3Blue1Brown, הסדרה על רשתות נוירונים, ואחריה הפרקים על מודלי שפה. לסכם במשפט: איך LLM בוחר את המילה הבאה.","משאב מומלץ: Anthropic, Building effective agents. לשרטט את הזרימה של האב טיפוס: קלט, כלי, החלטה, פלט."];
+const JOBN="1. לסרוק משרות חדשות ב-LinkedIn ובאתרי החברות (20 דק').\n2. לבחור 1–2 משרות ולהתאים את קורות החיים לכל אחת (40 דק').\n3. לשלוח פנייה אישית לאדם בחברה (20 דק').\n4. לעדכן את מונה ההגשות ואת לשונית הנטוורקינג.";
+function genSched(i){
+  const ph=W[i][0],t=tasks(i),B=[];let n=0;
+  const add=(d,s,e,k,tt,nn)=>B.push({id:"g"+(i+1)+"-"+(n++),d,s,e,k,t:tt,n:nn||"",done:false});
+  for(const ev of (PLAN.events||[]).filter(ev=>ev.w===i))add(ev.d,ev.s,ev.e,"event",ev.t,ev.n||"");
+  const desc=k=>k==="job"?JOBN:k==="cases"?"קייס מלא עם שותף ב-PrepLounge או Case Coach, ואחריו 15 דק' לתעד ביומן הקייסים: ציונים ומה לשפר.":k==="news"||k==="biz"?"20 דק' כותרות עסקיות (גלובס או כלכליסט, FT או The Economist) ו-10 דק' תרגילי חשבון בראש.":k==="flex"?"זמן להשלים מה שלא הספקת השבוע, או לחזור על משהו שלא הבנת עד הסוף.":"";
+  if(ph===5){add(0,"09:15","10:00","qi",t.qi||"עדכון קצר לפרויקט");for(let d=1;d<=4;d++)add(d,"09:00","12:00","rest","מנוחה");return B}
+  if(i<4){
+    const newsK=i<3?"biz":"news";
+    for(let d=0;d<5;d++){
+      add(d,"08:45","09:15",newsK,"חדשות עסקיות + חשבון בראש",desc("news"));
+      add(d,"09:15","11:15","ai",t.ai,AIN[i]);
+      add(d,"11:30","13:00","ai",AIP[i],"ללמוד בידיים: לכתוב קוד, לשבור, לתקן. לשמור את המחברת ב-GitHub.");
+      add(d,"13:45","15:45","job","חיפוש עבודה: הגשות ופניות",JOBN);
+      const late=[t.story?["story",t.story]:["flex","גמיש: השלמות"],t.qi?["qi",t.qi]:["flex","גמיש: השלמות"],["flex","גמיש: השלמות"],t.qi?["qi",t.qi]:["flex","גמיש: השלמות"],i===3&&t.biz?["biz",t.biz]:["review","סיכום השבוע: מה למדתי, מה הגשתי"]];
+      if(!(PLAN.events||[]).some(ev=>ev.w===i&&ev.d===d&&tmin(ev.s)<=18*60))add(d,"16:00","17:00",late[d][0],late[d][1],desc(late[d][0])||(late[d][0]==="review"?"10 דק' לעבור על הכרטיסים, 20 דק' לכתוב בהערות מה למדת ומה נתקע.":""));
+    }
+    
+    add(5,"09:30","10:00","review","סיכום שבועי באפליקציה","לסמן מה בוצע, לדחות מה שלא, ולכתוב שורה אחת בהערות השבוע.");
+    return B;
+  }
+  if(ph===4){
+    for(let d=0;d<5;d++){
+      add(d,"08:45","09:15","news","חדשות עסקיות + חשבון בראש",desc("news"));
+      add(d,"09:15","10:30","cases","קייס עם שותף",desc("cases"));
+      add(d,"10:30","11:00","cases","ניתוח הקייס ביומן","לכתוב ציונים, מה עבד ומה לשפר. לבחור דבר אחד לקייס הבא.");
+      add(d,"11:00","12:00","cases","drills: מבנה, חשבון, גרפים","תרגילים ממוקדים לפי המיומנות עם הממוצע הנמוך ביומן.");
+      const p=(d%2===0)?(t.story?["story",t.story]:["story","PEI וסיפורים בקול"]):(t.qi?["qi",t.qi]:t.ai?["ai",t.ai]:["flex","גמיש: השלמות"]);
+      add(d,"13:00","14:00",p[0],p[1],desc(p[0]));
+      add(d,"14:00","15:00","job","חיפוש עבודה: הגשות ופניות",JOBN);
+      if(W[i][1]>=8)add(d,"15:30","16:45","cases","קייס שני עם שותף",desc("cases"));
+    }
+    if(W[i][1]>5)add(5,"09:15","10:30","cases","קייס עם שותף",desc("cases"));
+    add(5,"10:30","11:00","review","סיכום שבועי באפליקציה","לסמן מה בוצע, לדחות מה שלא, ולכתוב שורה אחת בהערות השבוע.");
+    return B;
+  }
+  const s1=["ai","qi","biz","qi","cases"],s2=["biz","ai","qi","ai","biz"],s3=["story","biz","story","drills","flex"];
+  const ct=t.cases||0;if(ct>=2)s3[1]="cases";if(ct>=3)s3[2]="cases";
+  const slot=(d,s,e,key)=>{
+    if(key==="cases"){if(ct){add(d,s,e,"cases","קייס עם שותף",desc("cases"));return}key=ph>=1?"drills":"flex"}
+    if(key==="drills"){if(ph>=1){add(d,s,e,"cases","drills לקייסים: חשבון וגרפים","תרגילי חשבון בראש וקריאת גרפים ב-Case Coach או PrepLounge.");return}key="flex"}
+    if(key!=="flex"&&t[key]){add(d,s,e,key,t[key]);return}
+    add(d,s,e,"flex","גמיש: השלמות",desc("flex"));
+  };
+  for(let d=0;d<5;d++){
+    add(d,"08:45","09:15","news","חדשות עסקיות + חשבון בראש",desc("news"));
+    slot(d,"09:15","11:00",s1[d]);slot(d,"11:15","12:45",s2[d]);
+    add(d,"13:30","14:30","job","חיפוש עבודה: הגשות ופניות",JOBN);
+    slot(d,"14:30","15:30",s3[d]);
+  }
+  add(5,"09:30","10:00","review","סיכום שבועי באפליקציה","לסמן מה בוצע, לדחות מה שלא, ולכתוב שורה אחת בהערות השבוע.");
+  return B;
+}
+const fresh=(o,i)=>o&&Array.isArray(o.blocks)&&(o.v===2||i>=4);
+const sched=i=>{const o=SCH[wid(i)];return fresh(o,i)?o.blocks:genSched(i)};
+const schedObj=i=>{const o=SCH[wid(i)];if(fresh(o,i))return o;const gone=[...((o&&o.gone)||[]),...((o&&o.blocks)||[]).filter(b=>b.gid).map(b=>b.gid)];return{blocks:genSched(i),gone,v:2}};
+function saveSched(i){persist("SCH",SCH)}
+function localSched(){persist("SCH",SCH)}
+
+const ON2=k=>ON[k]||"#121214";
+const isTr=k=>!!TR.find(t=>t.k===k);
+const TICK='<svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>';
+const dayIdx=()=>Math.floor((today-wd(sel))/day);
+const mq=matchMedia("(max-width:640px)");let mday=null;
+const curDay=()=>{if(mday===null){const t=dayIdx();mday=t>=0&&t<7?t:0}return mday};
+mq.addEventListener("change",()=>drawSched());
+function lanes(list){
+  const L=[...list].sort((a,b)=>tmin(a.s)-tmin(b.s)||tmin(b.e)-tmin(a.e));const out=new Map();let cl=[],end=-1;
+  const flush=()=>{const ln=[];for(const b of cl){let j=ln.findIndex(e=>e<=tmin(b.s));if(j<0){j=ln.length;ln.push(0)}ln[j]=tmin(b.e);out.set(b.id,[j,0])}for(const b of cl)out.get(b.id)[1]=ln.length;cl=[]};
+  for(const b of L){if(tmin(b.s)>=end&&cl.length)flush();cl.push(b);end=Math.max(end,tmin(b.e))}if(cl.length)flush();return out}
+function drawSched(){
+  const i=sel,B=sched(i),H=(HI-LO)*PPM,ti=dayIdx();
+  let h='<div class="dh corner"></div>';
+  for(let d=0;d<7;d++){const dt=new Date(wd(i).getTime()+d*day);const und=B.filter(b=>b.d===d&&!b.done).length;
+    h+=`<div class="dh${d===ti?" today":""}${d>=5?" off":""}${d===curDay()?" on":""}"><div><b>${DAYS[d]}</b><span>${fmt(dt)}</span></div>${d<6&&d<=ti&&und?`<button class="push" type="button" data-push="${d}" title="העבר ${und} בלוקים שלא בוצעו ליום ${DAYS[d+1]}">דחה למחר</button>`:""}</div>`}
+  h+=`<div class="tcol" style="height:${H}px">`;for(let m=LO;m<HI;m+=60)h+=`<span style="top:${(m-LO)*PPM}px">${hhmm(m)}</span>`;h+='</div>';
+  for(let d=0;d<7;d++){
+    const list=B.filter(x=>x.d===d),ln=lanes(list);
+    h+=`<div class="dcol${d>=5?" off":""}${d===ti?" today":""}${d===curDay()?" on":""}" data-d="${d}" style="height:${H}px;--hp:${HP}px">`;
+    for(const b of list){
+      const top=(tmin(b.s)-LO)*PPM,ht=Math.max(18,(tmin(b.e)-tmin(b.s))*PPM-3),[j,nn]=ln.get(b.id),T=isTr(b.k);
+      const sm=ht<40,lines=Math.max(1,Math.floor((ht-(sm?6:20))/15.5));
+      h+=`<div class="blk${T?"":" n"}${b.k==="event"?" ev":""}${b.done?" done":""}${sm?" sm":""}" role="button" tabindex="0" data-b="${esc(b.id)}" style="top:${top+1}px;height:${ht}px;inset-inline-start:calc(4px + (100% - 8px) * ${j} / ${nn});width:calc((100% - 8px) / ${nn} - 2px);--c:${T?`var(--${b.k})`:b.k==="event"?"var(--cases)":"#a9a9b4"};--on:${T?ON2(b.k):"#121214"};--lines:${lines}" aria-label="${esc(KN(b.k))}, ${DAYS[d]} ${b.s}–${b.e}: ${esc(b.t)}${b.done?", בוצע":""}"><button class="tk" type="button" data-tk="${esc(b.id)}" aria-label="${b.done?"בטל סימון":"סמן כבוצע"}">${TICK}</button><div><span class="tm">${b.s}–${b.e}</span><span class="bt">${esc(b.t)}</span></div></div>`;
+    }
+    h+='</div>';
+  }
+  document.getElementById("wcal").innerHTML=h;
+  let tb="";const cd=curDay();
+  for(let d=0;d<7;d++){const dt=new Date(wd(i).getTime()+d*day);const und=B.some(b=>b.d===d&&!b.done);
+    tb+=`<button class="dtab${d===ti?" today":""}${und?" has":""}" type="button" data-day="${d}" aria-pressed="${d===cd}"><b>${["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"][d]}</b><span>${fmt(dt)}</span><i aria-hidden="true"></i></button>`}
+  document.getElementById("dtabs").innerHTML=tb;
+}
+document.getElementById("dtabs").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b)return;mday=+b.dataset.day;drawSched()});
+let lastSchedWeek=-1;
+function drawSchedScroll(){if(lastSchedWeek!==sel)mday=null;drawSched();if(lastSchedWeek!==sel){lastSchedWeek=sel;const bx=document.getElementById("calbox");bx.scrollTop=Math.max(0,(8.5*60-LO)*PPM-8)}}
+function mutate(fn,i=sel){const id=wid(i);const o=schedObj(i);const c={blocks:o.blocks.map(b=>({...b})),gone:[...(o.gone||[])],v:2};fn(c);SCH[id]=c;saveSched(i);drawSched();queueSync()}
+function syncCard(k){
+  if(!["biz","ai","qi","story"].includes(k)||!(k in tasks(sel)))return;
+  const bs=sched(sel).filter(b=>b.k===k);if(!bs.length)return;
+  const all=bs.every(b=>b.done),id=wid(sel),s={...st(sel)};
+  if(!!s[k]!==all){const before=weekDone(sel);s[k]=all;S[id]=s;save(id);drawWeek();after(before,new Set(all?[sel+k]:[]))}
+}
+function toggleDone(bid){let k;mutate(c=>{const b=c.blocks.find(x=>x.id===bid);if(b){b.done=!b.done;k=b.k}});if(k)syncCard(k)}
+function freeSlot(c,d,dur,avoid){
+  const occ=c.blocks.filter(b=>b.d===d&&!avoid.has(b.id)).map(b=>[tmin(b.s),tmin(b.e)]);
+  let cur=Math.max(...occ.map(o=>o[1]),9*60);cur=Math.ceil(cur/15)*15;
+  if(cur+dur>HI-15)return null;return cur}
+function pushDay(d){
+  let moved=0,stuck=0;const ks=new Set();
+  mutate(c=>{const mv=c.blocks.filter(b=>b.d===d&&!b.done).sort((a,b)=>tmin(a.s)-tmin(b.s));const ids=new Set(mv.map(b=>b.id));
+    for(const b of mv){const dur=tmin(b.e)-tmin(b.s);const s=freeSlot(c,d+1,dur,ids);ids.delete(b.id);b.d=d+1;
+      if(s===null){stuck++}else{b.s=hhmm(s);b.e=hhmm(s+dur)}moved++;ks.add(b.k)}});
+  gstat(moved?`${moved} בלוקים עברו ליום ${DAYS[d+1]}, אחרי הבלוק האחרון שלו.${stuck?` ${stuck} מהם לא נכנסו עד חצות ונשארו בשעה המקורית, גרור אותם למקום פנוי.`:""}`:"אין בלוקים פתוחים להעביר.");
+}
+/* drag */
+const wcal=document.getElementById("wcal");let drag=null,lp=null;
+function colAt(x,y){return document.elementsFromPoint(x,y).find(el=>el.classList&&el.classList.contains("dcol"))}
+function startDrag(st0){
+  const b=sched(sel).find(x=>x.id===st0.id);if(!b)return;
+  const g=st0.el.cloneNode(true);g.classList.add("ghost");g.removeAttribute("data-b");g.style.insetInlineStart="4px";g.style.width="calc(100% - 8px)";
+  st0.el.classList.add("lift");drag={...st0,b,g,dur:tmin(b.e)-tmin(b.s),grab:st0.y-st0.el.getBoundingClientRect().top};
+  document.body.classList.add("dragging");
+}
+function moveDrag(x,y){
+  const tab=document.elementsFromPoint(x,y).find(el=>el.classList&&el.classList.contains("dtab"));
+  for(const t of document.querySelectorAll(".dtab.drop"))t.classList.remove("drop");
+  if(tab){tab.classList.add("drop");drag.d=+tab.dataset.day;if(drag.m===undefined)drag.m=tmin(drag.b.s);drag.tab=true;return}
+  drag.tab=false;
+  const col=colAt(x,y);if(!col)return;const r=col.getBoundingClientRect();
+  let m=LO+Math.round((y-drag.grab-r.top)/PPM/15)*15;m=Math.max(LO,Math.min(HI-drag.dur,m));
+  drag.d=+col.dataset.d;drag.m=m;if(drag.g.parentNode!==col)col.appendChild(drag.g);
+  drag.g.style.top=((m-LO)*PPM+1)+"px";drag.g.querySelector(".tm").textContent=hhmm(m)+"–"+hhmm(m+drag.dur);
+  const bx=document.getElementById("calbox"),br=bx.getBoundingClientRect();
+  if(y<br.top+60)bx.scrollTop-=12;else if(y>br.bottom-40)bx.scrollTop+=12;
+}
+function endDrag(){
+  const d=drag;drag=null;document.body.classList.remove("dragging");d.g.remove();d.el.classList.remove("lift");
+  if(d.d===undefined)return;
+  for(const t of document.querySelectorAll(".dtab.drop"))t.classList.remove("drop");
+  if(d.tab&&mq.matches)mday=d.d;
+  mutate(c=>{const b=c.blocks.find(x=>x.id===d.id);if(b){b.d=d.d;b.s=hhmm(d.m);b.e=hhmm(d.m+d.dur)}});
+  gstat(`הבלוק עבר ליום ${DAYS[d.d]}, ${hhmm(d.m)}.`);
+}
+wcal.addEventListener("pointerdown",e=>{
+  if(e.button>0||e.target.closest("[data-tk],[data-push]"))return;const el=e.target.closest(".blk[data-b]");if(!el)return;
+  lp={id:el.dataset.b,el,x:e.clientX,y:e.clientY,type:e.pointerType,t0:Date.now(),moved:false};
+  if(e.pointerType!=="mouse"){lp.timer=setTimeout(()=>{if(lp&&!lp.moved){startDrag(lp);if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}}},380)}
+});
+window.addEventListener("pointermove",e=>{
+  if(drag){e.preventDefault();moveDrag(e.clientX,e.clientY);return}
+  if(!lp)return;const dx=Math.abs(e.clientX-lp.x),dy=Math.abs(e.clientY-lp.y);
+  if(dx+dy>6){lp.moved=true;if(lp.type==="mouse"){startDrag(lp);moveDrag(e.clientX,e.clientY)}else{clearTimeout(lp.timer);lp=null}}
+},{passive:false});
+window.addEventListener("touchmove",e=>{if(drag)e.preventDefault()},{passive:false});
+window.addEventListener("pointerup",e=>{
+  if(drag){endDrag();lp=null;return}
+  if(lp){clearTimeout(lp.timer);const was=lp;lp=null;if(!was.moved)openView(was.id)}
+});
+window.addEventListener("pointercancel",()=>{if(lp){clearTimeout(lp.timer);lp=null}if(drag){drag.d=undefined;endDrag()}});
+wcal.addEventListener("click",e=>{
+  const tkb=e.target.closest("[data-tk]");if(tkb){e.stopPropagation();toggleDone(tkb.dataset.tk);return}
+  const pb=e.target.closest("[data-push]");if(pb){pushDay(+pb.dataset.push);return}
+  if(e.target.classList.contains("dcol")){const col=e.target,r=col.getBoundingClientRect();
+    const m=LO+Math.floor((e.clientY-r.top)/PPM/30)*30;openEd(null,{d:+col.dataset.d,s:hhmm(m),e:hhmm(Math.min(m+60,HI-15))})}
+});
+wcal.addEventListener("contextmenu",e=>{if(e.target.closest(".blk"))e.preventDefault()});
+wcal.addEventListener("keydown",e=>{const bl=e.target.closest("[data-b]");if(bl&&(e.key==="Enter"||e.key===" ")&&e.target===bl){e.preventDefault();openView(bl.dataset.b)}});
+/* view card */
+const vw=document.getElementById("vw");let vwId=null,lastFocus=null;
+function openView(bid){
+  const b=sched(sel).find(x=>x.id===bid);if(!b)return;vwId=bid;lastFocus=document.activeElement;
+  const T=isTr(b.k),t=tasks(sel);
+  const card=document.getElementById("vwCard");card.style.setProperty("--c",T?`var(--${b.k})`:b.k==="event"?"var(--cases)":"#a9a9b4");card.style.setProperty("--on",T?ON2(b.k):"#121214");
+  document.getElementById("vwK").textContent=KN(b.k);
+  document.getElementById("vwT").textContent=b.t;
+  const dt=new Date(wd(sel).getTime()+b.d*day);
+  document.getElementById("vwW").textContent=`יום ${DAYS[b.d]}, ${fmt(dt)}, ${b.s}–${b.e} (${tmin(b.e)-tmin(b.s)} דק')`;
+  const n=document.getElementById("vwN");n.textContent=b.n||"";n.hidden=!b.n;
+  const wk=document.getElementById("vwWk");const wt_=T&&typeof t[b.k]==="string"&&t[b.k]!==b.t?t[b.k]:"";wk.hidden=!wt_;document.getElementById("vwWkT").textContent=wt_;
+  const dn=document.getElementById("vwDone");dn.textContent=b.done?"בטל סימון":"סמן כבוצע";card.classList.toggle("done",!!b.done);
+  document.getElementById("vwPush").hidden=b.d>=6;document.getElementById("vwPush").textContent=b.d<6?`דחה ליום ${DAYS[b.d+1]}`:"";
+  vw.classList.add("on");setTimeout(()=>dn.focus(),30);
+}
+function closeView(){vw.classList.remove("on");vwId=null;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+vw.addEventListener("click",e=>{if(e.target===vw)closeView()});
+document.getElementById("vwX").onclick=closeView;
+document.getElementById("vwDone").onclick=()=>{const id=vwId;closeView();toggleDone(id)};
+document.getElementById("vwEdit").onclick=()=>{const id=vwId;vw.classList.remove("on");openEd(id)};
+document.getElementById("vwPush").onclick=()=>{const id=vwId;closeView();let msg="";
+  mutate(c=>{const b=c.blocks.find(x=>x.id===id);if(!b||b.d>=6)return;const dur=tmin(b.e)-tmin(b.s);const s=freeSlot(c,b.d+1,dur,new Set([id]));b.d++;if(s!==null){b.s=hhmm(s);b.e=hhmm(s+dur)}msg=`הבלוק עבר ליום ${DAYS[b.d]}, ${b.s}.`});gstat(msg)};
+/* editor */
+const ed=document.getElementById("ed"),edF=document.getElementById("edF");
+const eTitle=document.getElementById("eTitle"),eKind=document.getElementById("eKind"),eDay=document.getElementById("eDay"),eS=document.getElementById("eS"),eE=document.getElementById("eE"),eMsg=document.getElementById("eMsg"),eNote=document.getElementById("eNote");
+eKind.innerHTML=[...TR.map(t=>[t.k,t.n]),...Object.entries(NK)].map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+eDay.innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join("");
+let edId=null;
+function openEd(bid,seed){
+  if(!lastFocus)lastFocus=document.activeElement;edId=bid;eMsg.textContent="";
+  const b=bid?sched(sel).find(x=>x.id===bid):{d:seed.d,s:seed.s,e:seed.e,k:"flex",t:"",n:"",done:false};if(!b)return;
+  document.getElementById("edT").textContent=bid?"עריכת בלוק":"בלוק חדש";
+  eTitle.value=b.t;eKind.value=b.k;eDay.value=b.d;eS.value=b.s;eE.value=b.e;eNote.value=b.n||"";
+  document.getElementById("eDel").style.display=bid?"":"none";
+  ed.classList.add("on");setTimeout(()=>eTitle.focus(),30);
+}
+function closeEd(){ed.classList.remove("on");edId=null;lastFocus&&lastFocus.focus&&lastFocus.focus();lastFocus=null}
+document.getElementById("eCancel").onclick=closeEd;
+ed.addEventListener("click",e=>{if(e.target===ed)closeEd()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(ed.classList.contains("on"))closeEd();else if(vw.classList.contains("on"))closeView()});
+edF.addEventListener("submit",e=>{e.preventDefault();
+  const t=eTitle.value.trim(),s=eS.value,en=eE.value;
+  if(!t){eMsg.textContent="כתוב מה עושים בבלוק הזה.";return}
+  if(!s||!en||tmin(en)<=tmin(s)){eMsg.textContent="שעת הסיום צריכה להיות אחרי שעת ההתחלה.";return}
+  const v={t,k:eKind.value,d:+eDay.value,s,e:en,n:eNote.value.trim()};const k=v.k;
+  mutate(c=>{if(edId){const b=c.blocks.find(x=>x.id===edId);Object.assign(b,v)}else c.blocks.push({id:"u"+Date.now().toString(36),...v,done:false})});
+  closeEd();syncCard(k);
+});
+document.getElementById("eDel").onclick=()=>{const bid=edId;let k;mutate(c=>{const j=c.blocks.findIndex(x=>x.id===bid);if(j>=0){k=c.blocks[j].k;if(c.blocks[j].gid)c.gone.push(c.blocks[j].gid);c.blocks.splice(j,1)}});closeEd();if(k)syncCard(k)};
+document.getElementById("addB").onclick=()=>{lastFocus=document.activeElement;openEd(null,{d:Math.max(0,Math.min(6,dayIdx())),s:"17:00",e:"18:00"})};
+const resetB=document.getElementById("resetB");let rArm=0;
+resetB.onclick=()=>{if(Date.now()-rArm>4000){rArm=Date.now();resetB.textContent="לחץ שוב כדי להחזיר לתבנית";setTimeout(()=>{resetB.textContent="החזר לתבנית"},4000);return}
+  rArm=0;resetB.textContent="החזר לתבנית";const o=schedObj(sel);const gone=[...(o.gone||[]),...o.blocks.filter(b=>b.gid).map(b=>b.gid)];
+  SCH[wid(sel)]={blocks:genSched(sel),gone,v:2};saveSched(sel);drawSched();queueSync();gstat("הלו\"ז של השבוע חזר לתבנית. אירועים שכבר נשלחו ל-Google Calendar יימחקו שם בשליחה הבאה.")};
+/* Google Calendar */
+const gs=document.getElementById("gstat");const gstat=(t,err)=>{gs.textContent=t;gs.classList.toggle("err",!!err)};
+const gcalB=document.getElementById("gcalB");
+const isoT=(i,d,s)=>{const x=new Date(wd(i).getTime()+d*day);const[h,m]=s.split(":").map(Number);x.setHours(h,m,0,0);return x.toISOString()};
+const gidOf=p=>p&&(p.id||p.eventId||(p.event&&p.event.id))||null;
+gcalB.onclick=async()=>{
+  const i=sel,id=wid(i);const o=schedObj(i);const c={blocks:o.blocks.map(b=>({...b})),gone:[...(o.gone||[])],v:2};
+  gcalB.disabled=true;gstat("שולח ל-Google Calendar…");
+  const ops=[...c.gone.map(g=>({op:"delete",id:g})),...c.blocks.map(b=>({op:b.gid?"update":"create",id:b.gid||null,title:KN(b.k)+": "+b.t,start:isoT(i,b.d,b.s),end:isoT(i,b.d,b.e),desc:(b.n?b.n+"\n\n":"")+"מתוך האפליקציה הדרך לאוגוסט, שבוע "+(i+1)}))];
+  try{const j=await post({action:"cal",ops});const ids=j.ids||[];const off=c.gone.length;
+    c.blocks.forEach((b,k)=>{if(ids[off+k])b.gid=ids[off+k]});c.gone=[];SCH[id]=c;saveSched(i);
+    gstat(`שבוע ${i+1} נמצא ב-Google Calendar: ${c.blocks.length} בלוקים. שליחה נוספת מעדכנת את אותם אירועים.`)}
+  catch(e){gstat("השליחה ל-Google Calendar לא הושלמה. נסה שוב בעוד רגע.",true)}
+  gcalB.disabled=false;
+};
+
+/* ---------- progress ---------- */
+function drawProg(){
+  const upto=rawNow<0?-1:NOW;
+  let wDone=0;for(let i=0;i<W.length;i++)if(weekDone(i))wDone++;
+  const cDone=Object.keys(C).length;let cPlan=0;for(let i=0;i<=upto;i++)cPlan+=W[i][1];
+  const cTot=W.reduce((a,w)=>a+w[1],0);
+  let tDone=0,tAll=0;for(let i=0;i<W.length;i++)for(const k of Object.keys(tasks(i))){tAll++;if(isDone(i,k))tDone++}
+  document.getElementById("figs").innerHTML=
+   `<div class="fig"><div class="v num">${wDone}<small>/${W.length}</small></div><div class="l">שבועות הושלמו</div></div>`+
+   `<div class="fig"><div class="v num">${cDone}<small>/${cTot}</small></div><div class="l">קייסים. עד היום תוכננו ${cPlan}</div></div>`+
+   `<div class="fig"><div class="v num">${tAll?Math.round(tDone/tAll*100):0}<small>%</small></div><div class="l">מהמשימות סומנו</div></div>`;
+  drawChart();
+}
+const cv=document.getElementById("cv"),tip=document.getElementById("tip");
+function series(){const p=[],d=[];let a=0,b=0;const upto=rawNow<0?-1:NOW;
+  for(let i=0;i<W.length;i++){a+=W[i][1];b+=casesIn(i);p.push(a);d.push(i<=upto?b:null)}
+  const before=Object.values(C).filter(c=>pd(c.date)<START).length;if(before)for(let i=0;i<d.length;i++)if(d[i]!==null)d[i]+=before;
+  return{p,d}}
+function drawChart(){
+  const W0=cv.clientWidth||600,H=240,m={t:12,r:16,b:28,l:40};const{p,d}=series();const n=p.length;
+  const max=Math.max(p[n-1],...d.filter(v=>v!==null))||1;
+  const x=i=>W0-m.r-(i/(n-1))*(W0-m.l-m.r);const y=v=>H-m.b-(v/max)*(H-m.t-m.b);
+  let g="";const steps=[0,Math.round(max/2),max];
+  for(const v of steps)g+=`<line x1="${m.l}" x2="${W0-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  for(let i=0;i<n;i+=Math.ceil(n/8))g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${fmt(wd(i))}</text>`;
+  const pl=p.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+  const dp=d.map((v,i)=>v===null?null:`${x(i)},${y(v)}`).filter(Boolean).join(" ");
+  g+=`<polyline points="${pl}" fill="none" stroke="var(--sub)" stroke-width="2" stroke-dasharray="5 5"/>`;
+  if(dp)g+=`<polyline points="${dp}" fill="none" stroke="var(--cases)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const li=d.reduce((a,v,i)=>v===null?a:i,-1);
+  if(li>=0)g+=`<circle cx="${x(li)}" cy="${y(d[li])}" r="5" fill="var(--cases)" stroke="var(--bg)" stroke-width="2"/>`;
+  g+=`<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" opacity="0"/>`;
+  cv.setAttribute("viewBox",`0 0 ${W0} ${H}`);cv.innerHTML=g;
+  cv.onpointermove=e=>{const r=cv.getBoundingClientRect();const px=e.clientX-r.left;let i=Math.round((W0-m.r-px)/(W0-m.l-m.r)*(n-1));i=Math.max(0,Math.min(n-1,i));
+    const xh=cv.querySelector("#xh");xh.setAttribute("x1",x(i));xh.setAttribute("x2",x(i));xh.setAttribute("opacity",".25");
+    tip.innerHTML=`שבוע ${i+1}: מתוכנן ${p[i]}${d[i]!==null?`, בוצע ${d[i]}`:""}`;tip.classList.add("on");
+    const tx=Math.min(Math.max(x(i)-tip.offsetWidth/2,0),W0-tip.offsetWidth);tip.style.left=tx+"px";tip.style.top=(y(p[i])-44+cv.offsetTop)+"px"};
+  cv.onpointerleave=()=>{tip.classList.remove("on");const xh=cv.querySelector("#xh");if(xh)xh.setAttribute("opacity","0")};
+  document.getElementById("ctbl").innerHTML="<tr><th>שבוע</th><th>מתחיל</th><th>מתוכנן מצטבר</th><th>בוצע מצטבר</th></tr>"+p.map((v,i)=>`<tr><td>${i+1}</td><td>${fmt(wd(i))}</td><td>${v}</td><td>${d[i]??""}</td></tr>`).join("");
+}
+const cro=new ResizeObserver(()=>drawChart());cro.observe(cv);
+
+/* ---------- case log ---------- */
+const SK=[["s1","מבנה"],["s2","חשבון"],["s3","תובנות"],["s4","תקשורת"]];let SC={};
+document.getElementById("scores").innerHTML=SK.map(([k,n])=>`<div><div class="lb" id="l${k}">${n}</div><div class="seg" role="group" aria-labelledby="l${k}">${[1,2,3,4,5].map(v=>`<button type="button" data-s="${k}" data-v="${v}" aria-pressed="false">${v}</button>`).join("")}</div></div>`).join("");
+document.getElementById("scores").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;SC[b.dataset.s]=+b.dataset.v;
+  for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b)});
+const [fPlat,fRole,fType,fPartner,fInd,fGood,fBad,fNext]=["fPlat","fRole","fType","fPartner","fInd","fGood","fBad","fNext"].map(x=>document.getElementById(x));
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+document.getElementById("fDate").value=iso(new Date());
+const avg=c=>{const v=SK.map(([k])=>c[k]).filter(Number.isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+document.getElementById("cform").addEventListener("submit",e=>{e.preventDefault();const err=document.getElementById("ferr");
+  const date=document.getElementById("fDate").value;if(!date){err.textContent="בחר תאריך לקייס.";return}
+  if(SK.some(([k])=>!SC[k])){err.textContent="תן ציון לכל ארבע המיומנויות לפני השמירה.";return}
+  err.textContent="";const id="c"+Date.now().toString(36);
+  const c={date,plat:fPlat.value,role:fRole.value,type:fType.value,partner:fPartner.value.trim(),ind:fInd.value.trim(),...SC,good:fGood.value.trim(),bad:fBad.value.trim(),next:fNext.value.trim(),at:Date.now()};
+  const before=weekDone(sel);C[id]=c;saveCase(id);
+  for(const f of[fPartner,fInd,fGood,fBad,fNext])f.value="";SC={};for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed","false");
+  drawCases();drawWeek();after(before,new Set());
+});
+let ut,gone=null;const undo=document.getElementById("undo");
+document.getElementById("cases").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del;gone=[id,C[id]];delete C[id];
+  if(db)db.doc("cases/"+id).delete().catch(()=>{});else local();drawCases();drawWeek();drawMap();drawProg();queueSync();
+  document.getElementById("undoTxt").textContent="הקייס נמחק";undo.classList.add("on");clearTimeout(ut);ut=setTimeout(()=>{undo.classList.remove("on");gone=null},6000)});
+document.getElementById("undoBtn").onclick=()=>{if(!gone)return;const[id,c]=gone;gone=null;C[id]=c;saveCase(id);undo.classList.remove("on");drawCases();drawWeek();drawMap();drawProg();queueSync()};
+function sortedCases(){return Object.entries(C).sort((a,b)=>a[1].date<b[1].date?1:a[1].date>b[1].date?-1:(b[1].at||0)-(a[1].at||0))}
+function drawCases(){
+  const L=sortedCases();const el=document.getElementById("cases");
+  if(!L.length){el.innerHTML='<div class="empty">עוד אין קייסים ביומן. אחרי הקייס הראשון, מלא את הטופס למעלה והציונים יתחילו להצטבר כאן.</div>';return}
+  el.innerHTML=L.map(([id,c])=>{const a=avg(c);const cl=a>=4?"hi":a<3?"lo":"";const d=pd(c.date);
+    return `<article class="case"><div class="sc num ${cl}">${a===null?"":a.toFixed(1)}</div><div><h4>${esc(c.type)}${c.ind?", "+esc(c.ind):""}</h4><p>${fmt(d)}/${d.getFullYear()%100}, ${esc(c.plat)}, ${esc(c.role)}${c.partner?", עם "+esc(c.partner):""}</p>${c.bad?`<p>לשפר: ${esc(c.bad)}</p>`:""}</div><button class="del" type="button" data-del="${esc(id)}" aria-label="מחק קייס">מחק</button></article>`}).join("");
+}
+
+/* ---------- storage ---------- */
+let pend={},pt=null;
+function cacheAll(){try{localStorage.setItem(CK,JSON.stringify({plan:PLAN,S,C,SCH,sheetUrl:SHEETURL}))}catch(e){}}
+function persist(key,val){pend[key]=val;cacheAll();clearTimeout(pt);pt=setTimeout(flush,700)}
+async function flush(){const items=pend;pend={};if(!Object.keys(items).length)return;
+  try{await post({action:"save",items});foot("")}catch(e){for(const k in items)if(!(k in pend))pend[k]=items[k];foot("השמירה לשרת נכשלה. היא נשמרה בינתיים במכשיר, ואנסה שוב בעוד רגע.");clearTimeout(pt);pt=setTimeout(flush,6000)}}
+function save(id){persist("S",S)}
+function saveCase(id){persist("C",C)}
+function local(){persist("C",C)}
+const foot=t=>document.getElementById("foot").textContent=t;
+window.addEventListener("pagehide",()=>{if(Object.keys(pend).length&&navigator.sendBeacon)navigator.sendBeacon(API(),JSON.stringify({action:"save",items:pend}))});
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||Object.keys(pend).length||drag||ed.classList.contains("on"))return;
+  try{const j=await load();if(Object.keys(pend).length)return;const st_=j.state||{};S=st_.S||{};C=st_.C||{};SCH=st_.SCH||{};cacheAll();drawMap();drawWeek();drawSched();drawProg();drawCases()}catch(e){}});
+
+/* ---------- Google Sheets sync ---------- */
+const pill=document.getElementById("syncBtn"),ptxt=document.getElementById("syncTxt"),markEl=document.getElementById("mark");
+const setP=(s,t)=>{markEl.dataset.s=s;ptxt.textContent=t};
+let qt,busy=false,again=false,lastCaseRows=0,lastSchedRows=0;
+function queueSync(){clearTimeout(qt);qt=setTimeout(sync,1800)}
+const dt=s=>{const d=pd(s);return `=DATE(${d.getFullYear()},${d.getMonth()+1},${d.getDate()})`};
+async function sync(){
+  if(busy){again=true;return}busy=true;setP("busy","מסנכרן…");
+  try{
+    const rows=W.map((w,i)=>{const t=tasks(i),s=st(i),b=k=>k in t?!!s[k]:"";const a=wd(i);
+      return[i+1,`=DATE(${a.getFullYear()},${a.getMonth()+1},${a.getDate()})`,casesIn(i),w[1],s.net||0,w[6],b("biz"),b("ai"),b("qi"),b("story"),s.note||"",weekDone(i),s.job||0,JOBT(w[0])]});
+    const data=[];const call=async(range,values)=>{data.push({range,values})};
+    await call("'מעקב מהאפליקציה'!A3:N"+(W.length+2),rows);
+    await call("'תוכנית שבועית'!K4:K"+(W.length+3),W.map((_,i)=>[weekDone(i)]));
+    const L=sortedCases().reverse().map(([,c])=>c);const nR=Math.max(L.length,lastCaseRows);
+    if(nR>0){
+      const A=[],B=[];for(let j=0;j<nR;j++){const c=L[j];
+        A.push(c?[dt(c.date),c.plat,c.partner,c.role,c.type,c.ind,c.s1,c.s2,c.s3,c.s4]:Array(10).fill(""));
+        B.push(c?[c.good,c.bad,c.next]:["","",""])}
+      await call(`'יומן קייסים'!A5:J${4+nR}`,A);await call(`'יומן קייסים'!L5:N${4+nR}`,B);
+    }
+    const R=[];for(let i=0;i<W.length;i++){const o=SCH[wid(i)];if(!o||!Array.isArray(o.blocks))continue;
+      for(const b of [...o.blocks].sort((p,q)=>p.d-q.d||tmin(p.s)-tmin(q.s))){const x=new Date(wd(i).getTime()+b.d*day);R.push([i+1,`=DATE(${x.getFullYear()},${x.getMonth()+1},${x.getDate()})`,DAYS[b.d],b.s,b.e,KN(b.k),b.t,!!b.done,b.n||""])}}
+    const nS=Math.max(R.length,lastSchedRows);
+    if(nS>0){while(R.length<nS)R.push(Array(9).fill(""));await call(`'לו״ז שעות'!A2:I${1+nS}`,R)}
+    await post({action:"ranges",data});
+    lastSchedRows=R.filter(r=>r[0]!=="").length;
+    lastCaseRows=L.length;
+    const n=new Date();setP("ok","סונכרן ב-"+pad(n.getHours())+":"+pad(n.getMinutes()));
+  }catch(e){setP("err","העדכון לגיליון לא הושלם. לחץ כאן כדי לנסות שוב")}
+  busy=false;if(again){again=false;queueSync()}
+}
+pill.addEventListener("click",()=>{clearTimeout(qt);sync()});
+
+/* ---------- boot ---------- */
+const sub=document.getElementById("sub");
+const toAug=Math.ceil((new Date(2027,7,1)-today)/day);
+sub.innerHTML=rawNow<0?`התוכנית מתחילה ביום ראשון, 13/12. נשארו <b>${toAug}</b> ימים עד אוגוסט.`:`שבוע <b>${NOW+1}</b> מתוך ${W.length}. ${toAug>0?`<b>${toAug}</b> ימים עד אוגוסט.`:"אוגוסט כאן."}`;
+drawMap();drawWeek();drawSchedScroll();drawProg();drawCases();requestAnimationFrame(()=>scrollToSel(false));
+lastCaseRows=Object.keys(C).length;
+setP("ok","מחובר לגיליון");
+}
+</script>
+<style>
+.boot{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-items:center;padding:24px}
+.boot[hidden]{display:none}
+.boot .in{max-width:440px;width:100%;display:grid;gap:14px;text-align:start}
+.boot .d6{display:flex;gap:7px}.boot .d6 i{width:14px;height:14px;border-radius:50%;animation:bp 1.1s ease-in-out infinite}
+.boot .d6 i:nth-child(2){animation-delay:.1s}.boot .d6 i:nth-child(3){animation-delay:.2s}.boot .d6 i:nth-child(4){animation-delay:.3s}.boot .d6 i:nth-child(5){animation-delay:.4s}.boot .d6 i:nth-child(6){animation-delay:.5s}
+@keyframes bp{50%{transform:translateY(-6px)}}
+.boot h1{font:900 34px/1 "Rubik";letter-spacing:-.04em;margin:0}
+.boot p{margin:0;color:#64646f;font-size:15px;line-height:1.55}
+.boot .msg{color:#e1251b;font-weight:700;font-size:14px}
+.boot .msg:empty{display:none}
+</style>
+<div class="boot" id="loading"><div class="in"><div class="d6" aria-hidden="true"><i style="background:#e1251b"></i><i style="background:#f37021"></i><i style="background:#f4b000"></i><i style="background:#2a9a58"></i><i style="background:#1f3fa6"></i><i style="background:#6b4bc0"></i></div><h1>הדרך לאוגוסט</h1><p>טוען את ההתקדמות שלך…</p></div></div>
+<div class="boot" id="setup" hidden><form class="in" id="setupF" novalidate>
+  <div class="d6" aria-hidden="true"><i style="background:#e1251b;animation:none"></i><i style="background:#f37021;animation:none"></i><i style="background:#f4b000;animation:none"></i><i style="background:#2a9a58;animation:none"></i><i style="background:#1f3fa6;animation:none"></i><i style="background:#6b4bc0;animation:none"></i></div>
+  <h1>חיבור לגיליון</h1>
+  <p>האפליקציה שומרת את ההתקדמות ב-Google Sheet שלך. הדבק כאן את כתובת הסקריפט שפרסמת (מתחילה ב-https://script.google.com), או פתח את הכתובת הזאת ולחץ שם על "פתח את האפליקציה".</p>
+  <input id="setupU" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" style="width:100%;border-radius:12px;border:2px solid #121214;padding:12px 14px;font-size:16px">
+  <p class="msg" id="setupM" role="alert"></p>
+  <button type="submit" style="justify-self:start;min-height:50px;padding:0 26px;border:0;border-radius:999px;background:#121214;color:#fff;font-weight:700;font-size:16px">התחבר</button>
+</form></div>
+<script>
+const CK="rta-cache-v1",AK="rta-api";
+const API=()=>{try{return localStorage.getItem(AK)}catch(e){return null}};
+const OKURL=u=>/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(u);
+async function post(body){const r=await fetch(API(),{method:"POST",body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||"error");return j}
+async function load(){const r=await fetch(API()+"?action=load&ts="+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||"error");return j}
+function showSetup(msg){document.getElementById("loading").hidden=true;document.getElementById("setup").hidden=false;if(msg)document.getElementById("setupM").textContent=msg;const u=API();if(u)document.getElementById("setupU").value=u}
+document.getElementById("setupF").addEventListener("submit",e=>{e.preventDefault();const u=document.getElementById("setupU").value.trim();
+  if(!OKURL(u)){document.getElementById("setupM").textContent="זו לא נראית כמו כתובת של סקריפט שפורסם. היא צריכה להיגמר ב-/exec.";return}
+  try{localStorage.setItem(AK,u)}catch(_){}location.reload()});
+(async()=>{
+  const h=location.hash;
+  if(h.startsWith("#connect=")){const u=decodeURIComponent(h.slice(9));if(OKURL(u)){try{localStorage.setItem(AK,u)}catch(_){}}history.replaceState(null,"",location.pathname)}
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if(!API()){showSetup();return}
+  let cache=null;try{cache=JSON.parse(localStorage.getItem(CK)||"null")}catch(e){}
+  try{
+    const j=await load();const st=j.state||{};if(!st.plan)throw new Error("noplan");
+    try{localStorage.setItem(CK,JSON.stringify({plan:st.plan,S:st.S,C:st.C,SCH:st.SCH,sheetUrl:j.sheetUrl}))}catch(_){}
+    document.getElementById("loading").hidden=true;await main(st.plan,st,j.sheetUrl);
+  }catch(e){
+    if(cache&&cache.plan){document.getElementById("loading").hidden=true;await main(cache.plan,cache,cache.sheetUrl);document.getElementById("foot").textContent="אין חיבור לגיליון כרגע. מוצגת הגרסה האחרונה שנשמרה במכשיר."}
+    else showSetup("לא הצלחתי להתחבר לסקריפט. בדוק שהכתובת נכונה ושהסקריפט פורסם עם גישה ל-Anyone.")}
+})();
+</script>
+</body>
+</html>
