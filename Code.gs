@@ -5,9 +5,11 @@
 const APP_URL = 'https://yuvalbengiat.github.io/road-to-august/';
 const STATE = 'app_state';
 const CHUNK = 45000;
+const SHEET_ID = '1INT0wFhCssc3SHZ0N5SPHMSu5FFrvs4wpYWapHQfukI';
+function ss_() { return SpreadsheetApp.openById(SHEET_ID); }
 
 function stateSheet_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   let sh = ss.getSheetByName(STATE);
   if (!sh) { sh = ss.insertSheet(STATE); sh.hideSheet(); }
   return sh;
@@ -48,7 +50,7 @@ function json_(o) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'load') {
-    return json_({ ok: true, state: readAll_(), sheetUrl: SpreadsheetApp.getActive().getUrl() });
+    return json_({ ok: true, state: readAll_(), sheetUrl: ss_().getUrl() });
   }
   const me = ScriptApp.getService().getUrl();
   const link = APP_URL + '#connect=' + encodeURIComponent(me);
@@ -71,7 +73,7 @@ function doPost(e) {
       return json_({ ok: true });
     }
     if (body.action === 'ranges') {
-      const ss = SpreadsheetApp.getActive();
+      const ss = ss_();
       (body.data || []).forEach(function (d) {
         if (d.values && d.values.length) ss.getRange(d.range).setValues(d.values);
       });
